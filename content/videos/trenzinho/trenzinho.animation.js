@@ -18,7 +18,7 @@ const MELODY = [
 const BASS = [C, F, C, G, C, F, G, C].flatMap(bar);
 const BPM = 104;
 const ANIMALS = ['🐶', '🐱', '🐰', '🐼'];
-const HORN = ['F4', 'A4', 'C5'];
+const HORN = ['A2', 'C3', 'E3'];
 
 const PALETTE = {
   light: {
@@ -56,10 +56,10 @@ export default {
     stage.audio.play(BASS, { bpm: BPM, wave: 'sine', gain: 0.14, ring: 0.3, onNote: (_, i) => i % 2 === 0 && puff() });
 
     stage.onPress(() => {
-      // "Tu tu!": two held blasts of a low horn chord.
-      for (const delay of [0, 0.55]) {
+      // "Tuu tuuuu!": a short then a longer blast of a deep horn chord.
+      for (const [delay, length] of [[0, 0.5], [0.65, 0.85]]) {
         for (const note of HORN) {
-          stage.audio.tone(note, { delay, wave: 'square', duration: 0.45, attack: 0.03, hold: 0.3, gain: 0.045 });
+          stage.audio.tone(note, { delay, wave: 'square', duration: length, attack: 0.04, hold: length - 0.15, gain: 0.06 });
         }
       }
       hops.forEach((hop, i) => {
