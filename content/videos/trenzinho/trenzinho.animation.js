@@ -1,8 +1,8 @@
 /**
  * Um trenzinho passeia pelos campos levando bichinhos nos vagões, ao som
  * de uma musiquinha (melodia original). A paisagem passa devagar, a
- * chaminé solta fumaça no ritmo, e um toque faz o trem apitar e os
- * bichinhos pularem.
+ * chaminé solta fumaça no ritmo, e um toque faz o trem buzinar "tu tu" e
+ * os bichinhos pularem.
  */
 const C = ['C3', 'G3'];
 const F = ['F3', 'C3'];
@@ -18,6 +18,7 @@ const MELODY = [
 const BASS = [C, F, C, G, C, F, G, C].flatMap(bar);
 const BPM = 104;
 const ANIMALS = ['🐶', '🐱', '🐰', '🐼'];
+const HORN = ['F4', 'A4', 'C5'];
 
 const PALETTE = {
   light: {
@@ -55,9 +56,11 @@ export default {
     stage.audio.play(BASS, { bpm: BPM, wave: 'sine', gain: 0.14, ring: 0.3, onNote: (_, i) => i % 2 === 0 && puff() });
 
     stage.onPress(() => {
-      for (const delay of [0, 0.45]) {
-        stage.audio.tone('A5', { delay, wave: 'triangle', duration: 0.38, gain: 0.12 });
-        stage.audio.tone('C6', { delay, wave: 'triangle', duration: 0.38, gain: 0.1 });
+      // "Tu tu!": two held blasts of a low horn chord.
+      for (const delay of [0, 0.55]) {
+        for (const note of HORN) {
+          stage.audio.tone(note, { delay, wave: 'square', duration: 0.45, attack: 0.03, hold: 0.3, gain: 0.045 });
+        }
       }
       hops.forEach((hop, i) => {
         hop.wait = i * 0.1;

@@ -50,7 +50,9 @@ function createChannel(context, master, wake) {
 
   const now = () => context.currentTime;
 
-  function voice(note, start, { duration = 0.6, wave = 'sine', gain = 0.4, attack = 0.01, glideTo = null } = {}) {
+  // `hold` keeps the note at full volume for that many seconds before it
+  // fades, for sustained sounds like a horn; without it the note decays at once.
+  function voice(note, start, { duration = 0.6, wave = 'sine', gain = 0.4, attack = 0.01, hold = 0, glideTo = null } = {}) {
     if (closed) return;
     wake();
     const oscillator = context.createOscillator();
@@ -60,6 +62,7 @@ function createChannel(context, master, wake) {
     if (glideTo) oscillator.frequency.exponentialRampToValueAtTime(toFrequency(glideTo), start + duration);
     envelope.gain.setValueAtTime(0.0001, start);
     envelope.gain.exponentialRampToValueAtTime(gain, start + attack);
+    if (hold > 0) envelope.gain.setValueAtTime(gain, Math.min(start + attack + hold, start + duration - 0.02));
     envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     oscillator.connect(envelope).connect(output);
     oscillator.start(start);
